@@ -1,3 +1,9 @@
+// Portrait options. Swap which one `hero.photoSrc` points at to change the
+// hero photo. Both are pre-cropped to 4:5 with the camera rotation baked in.
+import portrait1 from "./assets/portrait-1.jpg";
+// eslint-disable-next-line no-unused-vars
+import portrait2 from "./assets/portrait-2.jpg";
+
 // Single place to edit every piece of text on the site.
 // Facts here are copied from grad-app/profile/master-cv-20261113.md and
 // grad-app/profile/publications.md. Keep those files as the source of truth:
@@ -23,10 +29,10 @@ export const hero = {
   headline: "Reading the spatial organization of tumors from routine histology",
   intro:
     "I am a research associate in Sanghyuk Lee's lab at Ewha Womans University, where I also completed my M.S. in Bio-Information Science. I work on spatial transcriptomics and pathology images. My first-author project, HNE2Space, predicts where eleven cell types sit inside a tumor from a standard H&E slide, then turns those predictions into spatial variables that can be tested against patient outcomes.",
-  // Replace photoSrc with an imported image once a photo is available.
-  // Example: import portrait from "./assets/portrait.jpg";  photoSrc: portrait
-  photoSrc: null,
-  photoAlt: "Portrait of Minkyung Kim",
+  // Set to portrait2 to use the other graduation photo, or null for the
+  // dashed placeholder.
+  photoSrc: portrait1,
+  photoAlt: "Minkyung Kim in Ewha Womans University graduation regalia",
 };
 
 export const education = [
