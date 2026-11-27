@@ -333,12 +333,11 @@ img {
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--green-200);
-  margin: 0 0 10px;
+  margin: 10px 0 0;
 }
 
 .hero__band h1 {
-  font-size: clamp(33px, 4.6vw, 56px);
-  max-width: 17ch;
+  font-size: clamp(36px, 5vw, 58px);
 }
 
 .hero__intro {
@@ -346,6 +345,10 @@ img {
   max-width: 54ch;
   color: rgb(255 255 255 / 86%);
   font-size: clamp(15px, 1.5vw, 17px);
+}
+
+.hero__intro p + p {
+  margin-top: 14px;
 }
 
 .hero__actions {
@@ -786,6 +789,13 @@ img {
   background: var(--paper-warm);
   border-radius: 0 8px 8px 0;
   font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.pub__published-as {
+  margin-top: 8px;
+  font-size: 13.5px;
+  font-style: italic;
   color: var(--ink-soft);
 }
 

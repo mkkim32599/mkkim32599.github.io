@@ -76,8 +76,9 @@ export default function Publications() {
           <h2>Manuscripts and presentations</h2>
           <p>
             Both manuscripts are under revision and not public yet, so each one
-            carries a plain-language summary instead of a link. Conference
-            posters are available as the original PDF.
+            carries a plain-language summary instead of a link. Every conference
+            abstract is published and linked by DOI, and most are also available
+            as the original poster PDF.
           </p>
         </div>
 
@@ -116,20 +117,35 @@ export default function Publications() {
                 {item.tag}
               </span>
               <div>
-                <Authors value={item.authors} />
+                {item.authors && <Authors value={item.authors} />}
                 <h4 className="pub__title">{item.title}</h4>
                 <p className="pub__venue">{item.venue}</p>
                 <p className="pub__status">{item.presenter}</p>
-                {item.poster && (
+                {item.publishedAs && (
+                  <p className="pub__published-as">{item.publishedAs}</p>
+                )}
+                {(item.poster || item.doi) && (
                   <div className="pub__actions">
-                    <a
-                      className="btn btn--outline"
-                      href={`${BASE}${item.poster}`}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Open poster PDF
-                    </a>
+                    {item.poster && (
+                      <a
+                        className="btn btn--outline"
+                        href={`${BASE}${item.poster}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Open poster PDF
+                      </a>
+                    )}
+                    {item.doi && (
+                      <a
+                        className="btn btn--outline"
+                        href={`https://doi.org/${item.doi}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Published abstract
+                      </a>
+                    )}
                   </div>
                 )}
               </div>

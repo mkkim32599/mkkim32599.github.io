@@ -34,11 +34,13 @@ export default function Hero() {
         <div className="hero__band">
           <div>
             <p className="hero__kicker">{hero.kicker}</p>
-            <p className="hero__name">
-              {site.name}, {site.role}
-            </p>
             <h1>{hero.headline}</h1>
-            <p className="hero__intro">{hero.intro}</p>
+            <p className="hero__name">{hero.byline}</p>
+            <div className="hero__intro">
+              {hero.intro.map((paragraph) => (
+                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+              ))}
+            </div>
 
             <div className="hero__actions">
               <a className="btn btn--light" href="#research">

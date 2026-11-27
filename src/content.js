@@ -12,6 +12,7 @@ import portrait2 from "./assets/portrait-2.jpg";
 export const site = {
   name: "Minkyung Kim",
   role: "Research Associate, Sanghyuk Lee Lab",
+  university: "Ewha Womans University",
   affiliation: "Ewha Womans University, Seoul",
   email: "mkkim032599@gmail.com",
   huggingface: "https://huggingface.co/mkkim032599/HNE2Space",
@@ -26,9 +27,15 @@ export const nav = [
 
 export const hero = {
   kicker: "Spatial pathology / Computational oncology",
-  headline: "Reading the spatial organization of tumors from routine histology",
-  intro:
-    "I am a research associate in Sanghyuk Lee's lab at Ewha Womans University, where I also completed my M.S. in Bio-Information Science. I work on spatial transcriptomics and pathology images. My first-author project, HNE2Space, predicts where eleven cell types sit inside a tumor from a standard H&E slide, then turns those predictions into spatial variables that can be tested against patient outcomes.",
+  // The headline is the name because the intro below already states the
+  // research question. An earlier tagline, "Reading the spatial organization
+  // of tumors from routine histology", said the same thing twice.
+  headline: site.name,
+  byline: `${site.role}, ${site.university}`,
+  intro: [
+    "I am a computational biologist trained at Ewha Womans University (M.S. in Bio-Information Science, Dr. Sanghyuk Lee's lab), working at the intersection of computational pathology, spatial omics, and cancer immunology. My research focuses on turning routine H&E histology slides into interpretable, biologically grounded maps of the tumor microenvironment, bridging the gap between algorithmic benchmarks and clinical utility.",
+    "Most recently, I developed HNE2Space (currently under revision at npj Precision Oncology) to infer spatially resolved immune and tumor neighborhoods directly from pathology images. Having come to computation through biology, I value close collaboration with pathologists to ensure models answer clinically meaningful questions, and I am committed to lowering barriers into quantitative biomedicine and supporting women in STEM leadership.",
+  ],
   // Set to portrait2 to use the other graduation photo, or null for the
   // dashed placeholder.
   photoSrc: portrait1,
@@ -152,20 +159,69 @@ export const presentations = [
     title:
       "AI-powered spatial quantification of TILs for pan-cancer prognostic stratification.",
     venue:
-      "Poster, Society for Immunotherapy of Cancer Annual Meeting, National Harbor, MD, USA, November 5-9, 2025.",
+      "Poster 1097, Society for Immunotherapy of Cancer Annual Meeting, National Harbor, MD, USA, November 5-9, 2025. J Immunother Cancer 2025;13(Suppl 2):A1249.",
     presenter: "Presented by Minkyung Kim.",
+    publishedAs:
+      "Published as \u201cAI-powered spatial quantification of intratumoral TILs for pan-cancer prognostic stratification.\u201d",
     tag: "First author",
     poster: "posters/SITC2025_TIL_Kim.pdf",
+    doi: "10.1136/jitc-2025-sitc2025.1097",
   },
   {
-    authors: "Kang MJ, Park JH, Kim M, Yoo SY, Hyeon J, Park WY, Lee S.",
+    authors: "Park HI, Kim M, Lee S.",
+    title:
+      "Investigating single-nucleus correspondence between H&E and imaging-based spatial transcriptomics incorporating alignment quality control in breast cancer.",
+    venue:
+      "Poster 335P, ESMO AI and Digital Oncology Congress, CityCube Messe Berlin, Berlin, Germany, November 16-18, 2026. ESMO Real World Data Digit Oncol 2026;14:101143.",
+    presenter: "Presented by Hae In Park.",
+    tag: "Second author",
+    poster: "posters/ESMOAI2026_nucleus_correspondence_335P.pdf",
+    doi: "10.1016/j.esmorw.2026.101143",
+  },
+  {
+    authors: "Kang MJ, Park JH, Kim M, Park WY, Lee S.",
     title:
       "HNE2Cell: A vision transformer model for cell type prediction from histology images using pathology foundation models and spatial single-cell transcriptomics.",
     venue:
-      "Poster 3056eP, ESMO Congress, Messe Berlin, Berlin, Germany, October 17-21, 2025.",
+      "Poster 1096, Society for Immunotherapy of Cancer Annual Meeting, National Harbor, MD, USA, November 5-9, 2025. J Immunother Cancer 2025;13(Suppl 2):A1248.",
+    presenter: "Presented by Min Ji Kang.",
+    publishedAs: "Published under the model\u2019s earlier name, Hist2Cell.",
+    tag: "Co-author",
+    poster: null,
+    doi: "10.1136/jitc-2025-sitc2025.1096",
+  },
+  {
+    authors: "Lee S, Kang MJ, Park JH, Kim M, Park WY.",
+    title:
+      "HNE2Cell: A vision transformer model for cell type prediction from histology images using pathology foundation models and spatial single-cell transcriptomics.",
+    venue:
+      "Poster 3056eP, ESMO Congress, Messe Berlin, Berlin, Germany, October 17-21, 2025. Ann Oncol 2025;36(Suppl 2):S1477.",
     presenter: "Presented by Sanghyuk Lee.",
+    publishedAs: "Published under the model\u2019s earlier name, Hist2Cell.",
     tag: "Co-author",
     poster: "posters/ESMO2025_HNE2Cell_3056eP.pdf",
+    doi: "10.1016/j.annonc.2025.08.3669",
+  },
+  {
+    authors: null,
+    title: "AI-Powered Histopathology at the Single-Cell Level.",
+    venue:
+      "Oral presentation, Korea Genome Organization Annual Meeting, Republic of Korea, February 5, 2026.",
+    presenter: "Presented by Sanghyuk Lee. Contributing author.",
+    tag: "Co-author",
+    poster: null,
+    doi: null,
+  },
+  {
+    authors: null,
+    title:
+      "AI-Powered Histopathology: Dissecting the Tumor Microenvironment to Predict Patient Response Using Spatial Single-Cell and H&E Images.",
+    venue:
+      "Oral presentation, Cold Spring Harbor Laboratory Asia Conference, China, October 20, 2026.",
+    presenter: "Presented by Sanghyuk Lee. Contributing author.",
+    tag: "Co-author",
+    poster: null,
+    doi: null,
   },
 ];
 
