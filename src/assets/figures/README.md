@@ -16,6 +16,7 @@ about the ones that are mostly photographs.
 | `spatial-variable-types.svg` | The seven spatial variable types: average, coverage, ratio, interaction, clustering, distance, co-occurrence | 402 x 512 | 0 |
 | `application-pipeline.svg` | Downstream application: TCGA-BRCA and Histominer cohorts through the model to survival and response analysis | 956 x 374 | 28 |
 | `survival-km.svg` | Kaplan-Meier curves for age alone, age + stage, and age + stage + ridge | 876 x 382 | 0 |
+| `registration-pipeline.svg` | Xenium to H&E registration: slide-level VALIS alignment, Reinhard colour normalisation, patch-level registration and QC, alignment with Xenium nuclei | 960 x 466 | 58 |
 
 Transfer sizes with normal gzip, which is what a browser actually downloads:
 
@@ -119,3 +120,25 @@ so the usual preprint and sharing rules apply. And Minkyung is third author on
 that paper, behind two co-first authors, so it is worth checking with them
 before it appears on a personal site. Neither is a technical problem, but
 neither is the kind of thing to decide during layout.
+
+### `registration-pipeline`
+
+Added later than the other seven, from its own slide. It is the pipeline
+Minkyung built for the Nature Communications paper, which the site currently
+describes in one sentence of prose and nothing else, so it is a strong
+candidate for the co-author entry in the publications section.
+
+**Use the WebP for this one.** The slide is built from 56 bitmaps that are
+tiny: the largest is 145 x 136 and most are around 30 x 30. Past a render
+width of about 1333 px every extra pixel is interpolation, so the WebP is
+capped at 1400 px rather than the 2200 px used elsewhere. At that size it is
+139 KB against 207 KB for the SVG, and the SVG's vector advantage is limited
+to the labels.
+
+Either way, do not display it much wider than about 1400 px. The source
+bitmaps cannot support it and the tissue thumbnails will go soft.
+
+| Format | Size | On disk |
+|---|---|---|
+| `webp/registration-pipeline.webp` | 1400 x 680 | 139 KB |
+| `registration-pipeline.svg` | 960 x 466 | 207 KB gzipped |
