@@ -63,6 +63,10 @@
 /* Side padding that keeps content in a 1120px column, as in the design. */
 @utility gutter {
   padding-inline: max(var(--gutter-min), calc((100% - 70rem) / 2));
+  /* From lg the nav is a rail on the right edge; keep content clear of it. */
+  @media (width >= 64rem) {
+    padding-inline-end: max(14rem, calc((100% - 70rem) / 2));
+  }
 }
 
 :root {
