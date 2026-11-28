@@ -33,13 +33,13 @@ npm run preview
 
 | Path | What it is |
 |---|---|
-| `src/content.js` | **Every piece of copy on the site.** Hero, education, research, publications, skills, contact. Edit text here, not in components. |
-| `src/styles.css` | All styling. Design tokens are at the top; `--green-700` and `--green-600` reshade most of the site. |
-| `src/components/*.jsx` | Structure only. Seven small components, no state beyond a compare slider and a disclosure toggle. |
+| `src/content.ts` | **Every piece of copy on the site.** Hero, education, research, publications, skills, contact. Edit text here, not in components. |
+| `src/index.css` | Tailwind v4 entry. Design tokens (colours, shadows, animations) live in `@theme`; `--color-brand` reshades most of the site. Components style themselves with Tailwind classes. |
+| `src/components/*.tsx` | One component per section of the Figma design (Glass · Sticky Scroll). Scroll effects live in `src/hooks.ts`. |
 | `public/posters/` | Conference poster PDFs, served as-is at the site root. |
 | `src/assets/figures/` | Seven converted figures, SVG, not placed on the page yet. See the README in that folder. |
 
-No CSS framework, no component library, no router. One page, hash anchors.
+TypeScript and Tailwind CSS v4, no component library, no router. One page, hash anchors.
 
 ## Five things not to change
 

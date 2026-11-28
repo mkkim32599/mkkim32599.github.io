@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* Design tokens from the Figma file (메인 시안 D, Glass · Sticky Scroll).
+   --color-brand reshades most of the site. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-ink: #101512;
+  --color-muted: #5e6a63;
+  --color-faint: #9aa59e;
+  --color-line: #d5dbd7;
+  --color-divider: #e6eae7;
+  --color-mist: #f3f5f3;
+  --color-brand: #14532d;
+  --color-brand-tint: #e8f3ec;
+  --color-mint: #8fe3ae;
+  --color-night: #07120c;
+  --color-forest: #0d3a22;
+
+  --shadow-glass: 0 16px 24px rgb(15 51 31 / 8%);
+  --shadow-card: 0 20px 30px rgb(15 51 31 / 6%);
+  --shadow-sheet: 0 32px 80px rgb(5 20 13 / 35%);
+
+  --animate-marquee: marquee 70s linear infinite;
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-sheet: sheet 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+  }
+  @keyframes sheet {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.94);
+    }
+  }
+}
+
+/* Frosted glass on light backgrounds. */
+@utility glass {
+  background: rgb(255 255 255 / 60%);
+  border: 1px solid rgb(255 255 255 / 90%);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(20px);
+}
+
+/* Frosted glass on dark backgrounds. */
+@utility glass-dark {
+  background: rgb(255 255 255 / 16%);
+  border: 1px solid rgb(255 255 255 / 18%);
+  backdrop-filter: blur(20px);
+}
+
+/* Side padding that keeps content in a 1120px column, as in the design. */
+@utility gutter {
+  padding-inline: max(var(--gutter-min), calc((100% - 70rem) / 2));
+}
+
+:root {
+  color-scheme: light;
+  --gutter-min: 1rem;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --gutter-min: 2.5rem;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+/* The project sheet keeps the page and its scroll position behind it. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
