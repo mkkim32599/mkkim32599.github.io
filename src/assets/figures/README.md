@@ -69,3 +69,53 @@ different quantities, so do not let them sit next to each other unexplained.
 **`measured-vs-predicted.svg` is the one heavy file** at 572 KB over the wire,
 because its two density maps are the largest bitmaps in the set and they are
 noisy, which compresses badly. If it ends up on the page, load it lazily.
+
+## WebP alternatives
+
+`webp/` holds a WebP version of every figure, quality 92, longest side about
+2200 px. They exist because raster formats are easier to drop into a layout
+and because the choice between SVG and WebP depends on the display size, which
+only the layout knows. Pick per figure.
+
+Measured, gzip applied to the SVGs since that is what a browser downloads:
+
+| Figure | SVG | WebP 2200 px | WebP 1400 px | Lighter at 1400 px |
+|---|---|---|---|---|
+| `spatial-variable-types` | **31 KB** | 161 KB | 94 KB | SVG, by 3.1x |
+| `survival-km` | 68 KB | 106 KB | 60 KB | about equal |
+| `model-architecture` | 75 KB | 143 KB | 77 KB | about equal |
+| `application-pipeline` | 84 KB | 120 KB | 65 KB | about equal |
+| `tumor-compartments` | 155 KB | 321 KB | 172 KB | about equal |
+| `data-curation` | 302 KB | 360 KB | 169 KB | WebP, by 1.8x |
+| `measured-vs-predicted` | 573 KB | 422 KB | **212 KB** | WebP, by 2.7x |
+
+Two clear calls, and the rest is a toss-up:
+
+- `spatial-variable-types` should stay **SVG**. It is pure vector with no
+  embedded bitmaps, so SVG is three times lighter and stays sharp at any zoom.
+- `measured-vs-predicted` should be **WebP**. It is almost entirely bitmap, so
+  the vector advantage barely applies and SVG is carrying 573 KB.
+
+For the other five the sizes are within about 30 percent of each other. SVG is
+the safer default there because it does not go soft on a high density display
+or if someone zooms, but WebP is fine if you are sizing them below 1400 px and
+want simpler assets.
+
+WebP compression error is 0.9 to 2.7 out of 255 for every figure except
+`measured-vs-predicted`, which is 8.2 because its density maps are noisy. Still
+not visible at normal size, but that is the one to check by eye if you use it.
+
+### `webp/figure1.webp`
+
+Separate from the seven above. This is page 1 of the manuscript figure set,
+2200 x 1789, 287 KB, showing the HNE2Cell pipeline in four panels: data and
+supervision, the hybrid molecular annotation pipeline, hierarchical labels, and
+model transfer and outputs. The "Fig. 1" label from the manuscript page is
+included in the crop; say the word if you want it removed.
+
+Two things to settle before this one goes on the page. It belongs to the
+Nature Communications manuscript, which is **under review and not published**,
+so the usual preprint and sharing rules apply. And Minkyung is third author on
+that paper, behind two co-first authors, so it is worth checking with them
+before it appears on a personal site. Neither is a technical problem, but
+neither is the kind of thing to decide during layout.
