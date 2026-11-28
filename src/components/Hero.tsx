@@ -89,10 +89,6 @@ export default function Hero() {
             </li>
           ))}
         </ul>
-
-        <p className="text-[15px] font-medium text-muted" aria-hidden="true">
-          Scroll &nbsp;↓
-        </p>
       </div>
     </section>
   );
