@@ -1,35 +1,29 @@
 import { useState } from "react";
 import { manuscripts, presentations } from "../content";
 import { useInView } from "../hooks";
-import { Heading, Kicker } from "./ui";
+import { Authors, Heading, Kicker } from "./ui";
 
 const BASE = import.meta.env.BASE_URL;
 
 type Filter = "all" | "manuscripts" | "presentations";
 
 const filters: { key: Filter; label: string; count: number }[] = [
-  { key: "all", label: "All", count: manuscripts.length + presentations.length },
-  { key: "manuscripts", label: "Manuscripts under review", count: manuscripts.length },
-  { key: "presentations", label: "Conference presentations", count: presentations.length },
+  {
+    key: "all",
+    label: "All",
+    count: manuscripts.length + presentations.length,
+  },
+  {
+    key: "manuscripts",
+    label: "Manuscripts under review",
+    count: manuscripts.length,
+  },
+  {
+    key: "presentations",
+    label: "Conference presentations",
+    count: presentations.length,
+  },
 ];
-
-// Bold this site's owner wherever the name appears in an author list.
-function Authors({ value }: { value: string }) {
-  return (
-    <p className="text-base/[25px] text-muted">
-      {value.split(/(Minkyung Kim|Kim M)/g).map((part, index) =>
-        part === "Kim M" || part === "Minkyung Kim" ? (
-          // eslint-disable-next-line react/no-array-index-key
-          <strong key={index} className="font-semibold text-ink">
-            {part}
-          </strong>
-        ) : (
-          part
-        ),
-      )}
-    </p>
-  );
-}
 
 function Summary({ paragraphs, id }: { paragraphs: string[]; id: string }) {
   const [open, setOpen] = useState(false);
@@ -60,7 +54,10 @@ function Summary({ paragraphs, id }: { paragraphs: string[]; id: string }) {
         </svg>
       </button>
       {open && (
-        <div id={id} className="mt-4 flex flex-col gap-4 rounded-3xl bg-mist p-6 text-base/7">
+        <div
+          id={id}
+          className="mt-4 flex flex-col gap-4 rounded-3xl bg-mist p-6 text-base/7"
+        >
           {paragraphs.map((paragraph) => (
             <p key={paragraph.slice(0, 40)}>{paragraph}</p>
           ))}
@@ -83,29 +80,52 @@ function Chip({ href, children }: { href: string; children: string }) {
   );
 }
 
+// Authors and links form a header line; the body below runs the full width
+// of the content column, never under the author-role tag.
 function Row({
   tag,
+  authors,
   children,
   links,
 }: {
   tag: string;
+  authors?: string | null;
   children: React.ReactNode;
   links?: React.ReactNode;
 }) {
+  const header = authors || links;
+
+  // Tag, authors and links share one line, centered vertically. Without a
+  // header line the tag sits level with the title instead.
   return (
-    <article className="flex flex-col gap-3 border-t border-divider py-8 first:border-t-0 md:flex-row md:items-start md:gap-8">
+    <article className="grid gap-3 border-t border-divider py-8 first:border-t-0 md:grid-cols-[7.5rem_1fr] md:gap-x-8 md:gap-y-4">
       <p
-        className={`shrink-0 text-[15px] font-semibold md:w-30 md:pt-0.5 ${tag === "First author" ? "text-brand" : "text-muted"}`}
+        className={`text-[15px] font-semibold ${header ? "md:self-center" : "md:pt-1.5"} ${tag === "First author" ? "text-brand" : "text-muted"}`}
       >
         {tag}
       </p>
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">{children}</div>
-      {links && <div className="flex shrink-0 flex-wrap gap-2 md:self-center">{links}</div>}
+      {header && (
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6">
+          {authors ? <Authors value={authors} /> : <span />}
+          {links && (
+            <div className="flex shrink-0 flex-wrap gap-2">{links}</div>
+          )}
+        </div>
+      )}
+      <div className="flex min-w-0 flex-col gap-1.5 md:col-start-2">
+        {children}
+      </div>
     </article>
   );
 }
 
-function Group({ title, children }: { title: string; children: React.ReactNode }) {
+function Group({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   const [ref, seen] = useInView<HTMLDivElement>();
 
   return (
@@ -125,13 +145,17 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-const titleClass = "text-lg/[27px] font-semibold tracking-[-0.01em] md:text-[22px]/[31px]";
+const titleClass =
+  "text-lg/[27px] font-semibold tracking-[-0.01em] md:text-[22px]/[31px]";
 
 export default function Publications() {
   const [filter, setFilter] = useState<Filter>("all");
 
   return (
-    <section id="publications" className="gutter flex flex-col gap-12 bg-mist py-30 lg:py-40">
+    <section
+      id="publications"
+      className="gutter flex flex-col gap-12 bg-mist py-30 lg:py-40"
+    >
       <div className="flex flex-col gap-4">
         <Kicker>Publications</Kicker>
         <Heading>Manuscripts and presentations</Heading>
@@ -143,7 +167,11 @@ export default function Publications() {
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter publications">
+      <div
+        className="flex flex-wrap gap-2"
+        role="group"
+        aria-label="Filter publications"
+      >
         {filters.map((item) => (
           <button
             key={item.key}
@@ -151,7 +179,9 @@ export default function Publications() {
             aria-pressed={filter === item.key}
             onClick={() => setFilter(item.key)}
             className={`rounded-full px-4.5 py-2.5 text-[15px] font-semibold transition-colors ${
-              filter === item.key ? "bg-brand text-white" : "bg-white text-muted hover:text-ink"
+              filter === item.key
+                ? "bg-brand text-white"
+                : "bg-white text-muted hover:text-ink"
             }`}
           >
             {item.label}&nbsp; {item.count}
@@ -162,12 +192,13 @@ export default function Publications() {
       {filter !== "presentations" && (
         <Group title="Manuscripts under review">
           {manuscripts.map((item, index) => (
-            <Row key={item.title} tag={item.tag}>
-              <Authors value={item.authors} />
+            <Row key={item.title} tag={item.tag} authors={item.authors}>
               <h4 className={titleClass}>{item.title}</h4>
               <p className="text-base italic text-muted">{item.venue}</p>
               <p className="text-base font-medium">{item.status}</p>
-              {item.note && <p className="text-base/[25px] text-muted">{item.note}</p>}
+              {item.note && (
+                <p className="text-base/[25px] text-muted">{item.note}</p>
+              )}
               <Summary paragraphs={item.summary} id={`summary-${index}`} />
             </Row>
           ))}
@@ -180,23 +211,31 @@ export default function Publications() {
             <Row
               key={item.title + item.venue}
               tag={item.tag}
+              authors={item.authors}
               links={
                 (item.poster || item.doi) && (
                   <>
-                    {item.poster && <Chip href={`${BASE}${item.poster}`}>Open poster PDF</Chip>}
+                    {item.poster && (
+                      <Chip href={`${BASE}${item.poster}`}>
+                        Open poster PDF
+                      </Chip>
+                    )}
                     {item.doi && (
-                      <Chip href={`https://doi.org/${item.doi}`}>Published abstract</Chip>
+                      <Chip href={`https://doi.org/${item.doi}`}>
+                        Published abstract
+                      </Chip>
                     )}
                   </>
                 )
               }
             >
-              {item.authors && <Authors value={item.authors} />}
               <h4 className={titleClass}>{item.title}</h4>
               <p className="text-base/[25px] text-muted">{item.venue}</p>
               <p className="text-base font-medium">{item.presenter}</p>
               {item.publishedAs && (
-                <p className="text-base/[25px] text-muted">{item.publishedAs}</p>
+                <p className="text-base/[25px] text-muted">
+                  {item.publishedAs}
+                </p>
               )}
             </Row>
           ))}

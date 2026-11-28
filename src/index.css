@@ -63,6 +63,10 @@
 /* Side padding that keeps content in a 1120px column, as in the design. */
 @utility gutter {
   padding-inline: max(var(--gutter-min), calc((100% - 70rem) / 2));
+  /* From lg the nav is a rail on the right edge; keep content clear of it. */
+  @media (width >= 64rem) {
+    padding-inline-end: max(14rem, calc((100% - 70rem) / 2));
+  }
 }
 
 :root {
@@ -79,6 +83,13 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
+}
+
+/* From lg the nav is a side rail, so nothing covers the top of a section. */
+@media (width >= 64rem) {
+  html {
+    scroll-padding-top: 0;
+  }
 }
 
 /* The project sheet keeps the page and its scroll position behind it. */

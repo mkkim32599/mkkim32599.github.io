@@ -1,19 +1,25 @@
-import { coursework, skillGroups } from "../content";
+import { coursework, interests, skillGroups } from "../content";
 import { Heading, Kicker } from "./ui";
 
-const groups = [...skillGroups, { name: "Relevant coursework", items: coursework }];
+const groups = [
+  ...skillGroups,
+  { name: "Relevant coursework", items: coursework },
+];
 
 // One row per kind of skill: its subheading on the left, its items on the
 // right. Rows grow with their content, so uneven groups never leave holes.
 export default function Toolkit() {
   return (
-    <section id="skills" className="gutter flex flex-col items-center gap-14 py-30 lg:py-40">
+    <section
+      id="skills"
+      className="gutter flex flex-col items-center gap-14 py-30 lg:py-40"
+    >
       <div className="flex flex-col items-center gap-4 text-center">
         <Kicker>Skills and coursework</Kicker>
         <Heading>What I work with</Heading>
       </div>
 
-      <div className="w-full rounded-[32px] bg-mist px-6 py-2 md:rounded-[40px] md:px-12 md:py-4">
+      <div className="w-full rounded-4xl bg-mist px-6 py-2 md:rounded-[40px] md:px-12 md:py-4">
         {groups.map((group, index) => (
           <div
             key={group.name}
@@ -42,6 +48,24 @@ export default function Toolkit() {
             </ul>
           </div>
         ))}
+      </div>
+
+      <div className="relative w-full overflow-hidden rounded-4xl bg-forest px-6 py-10 md:rounded-[40px] md:px-12 md:py-12">
+        <div className="flex flex-col gap-6 md:flex-row md:gap-10">
+          <h3 className="shrink-0 text-xl/7 font-semibold tracking-[-0.015em] text-mint md:w-52 md:pt-2 lg:w-[16rem]">
+            {interests.heading}
+          </h3>
+          <ul className="flex flex-wrap gap-2.5">
+            {interests.items.map((item) => (
+              <li
+                key={item}
+                className="glass-dark rounded-full px-4.5 py-2.5 text-[15px]/5 font-medium text-white"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
