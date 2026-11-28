@@ -4,34 +4,68 @@ Converted from the PowerPoint slides exported as PDF. Each source slide was
 960 x 540 pt; the surrounding whitespace is cropped to the content bounding
 box, so every file here is tight to the artwork.
 
-| File | Figure | Format | Why this format |
+All seven are SVG. See "Why everything is SVG" below if you are wondering
+about the ones that are mostly photographs.
+
+| File | Figure | Size | Embedded bitmaps |
 |---|---|---|---|
-| `data-curation.png` | Data curation and H&E preprocessing overview | PNG, 2191 x 1342 | 16 embedded raster images, including H&E tissue. Vector would carry the same bitmaps and gain nothing. |
-| `application-pipeline.svg` | Downstream application: TCGA-BRCA and Histominer cohorts through the model to survival and response analysis | SVG, 956 x 374 | Almost entirely vector. Only small icon thumbnails are embedded. |
-| `model-architecture.svg` | Lineage-informed hierarchical multitask architecture with attention gating | SVG, 926 x 474 | Almost entirely vector, two small embedded thumbnails. |
-| `tumor-compartments.png` | Malignant density clustered into five tumor-referenced compartments (WS, TC, TE, PS, DS) | PNG, 1731 x 2194 | Two density-map rasters plus a colour bar. |
-| `spatial-variable-types.svg` | The seven spatial variable types: average, coverage, ratio, interaction, clustering, distance, co-occurrence | SVG, 402 x 512 | Pure vector, no embedded images at all. |
-| `measured-vs-predicted.png` | Xenium measured vs HNE2Space predicted malignant cell density | PNG, 2190 x 1133 | Pure raster density maps. |
-| `survival-km.svg` | Kaplan-Meier curves for age alone, age + stage, and age + stage + ridge | SVG, 876 x 382 | Pure vector, no embedded images at all. |
+| `data-curation.svg` | Data curation and H&E preprocessing overview | 862 x 528 | 20 |
+| `model-architecture.svg` | Lineage-informed hierarchical multitask architecture with attention gating | 926 x 474 | 2 |
+| `measured-vs-predicted.svg` | Xenium measured vs HNE2Space predicted malignant cell density | 866 x 448 | 3 |
+| `tumor-compartments.svg` | Malignant density clustered into five tumor-referenced compartments (WS, TC, TE, PS, DS) | 418 x 530 | 4 |
+| `spatial-variable-types.svg` | The seven spatial variable types: average, coverage, ratio, interaction, clustering, distance, co-occurrence | 402 x 512 | 0 |
+| `application-pipeline.svg` | Downstream application: TCGA-BRCA and Histominer cohorts through the model to survival and response analysis | 956 x 374 | 28 |
+| `survival-km.svg` | Kaplan-Meier curves for age alone, age + stage, and age + stage + ridge | 876 x 382 | 0 |
+
+Transfer sizes with normal gzip, which is what a browser actually downloads:
+
+| File | Raw | Over the wire |
+|---|---|---|
+| `spatial-variable-types.svg` | 149 KB | 31 KB |
+| `survival-km.svg` | 784 KB | 72 KB |
+| `model-architecture.svg` | 259 KB | 78 KB |
+| `application-pipeline.svg` | 373 KB | 86 KB |
+| `tumor-compartments.svg` | 267 KB | 155 KB |
+| `data-curation.svg` | 599 KB | 303 KB |
+| `measured-vs-predicted.svg` | 787 KB | 572 KB |
+
+## Why everything is SVG
+
+Three of these figures are mostly bitmaps: tissue images and density maps.
+The obvious call is PNG. That was tried first and it was wrong, because the
+bitmaps inside the source PDFs are small. The largest is 905 x 1008, most are
+around 500 x 500. Rendering the whole figure to a 2200 px PNG upsamples them,
+storing interpolated pixels that carry no information:
+
+| Figure | As PNG at 2200 px | As SVG, gzipped |
+|---|---|---|
+| `data-curation` | 1517 KB | 303 KB |
+| `measured-vs-predicted` | 1096 KB | 572 KB |
+| `tumor-compartments` | 2135 KB | 155 KB |
+
+SVG also keeps the titles, legends, colour bar numbers and scale bars as real
+vectors, so they stay sharp at any display size, while the photographic parts
+are carried through at their original resolution and compression. Smaller and
+sharper, so there was no reason to keep the PNGs.
+
+Each file was checked by rendering it in headless Chrome and comparing against
+the PDF pixel for pixel. Correlations are 0.964 to 0.988 with mean differences
+of 1.4 to 7.3 out of 255, which is antialiasing.
 
 ## Notes for whoever lays these out
 
-**Text in the SVGs is converted to paths.** There are zero `<text>` elements,
+**Text is converted to paths.** There are zero `<text>` elements in any file,
 so nothing depends on a font being installed. The tradeoff is that the text is
-not selectable or editable as text, and the raw files are larger than they look.
-Served with normal compression they are small: 86 KB, 78 KB, 72 KB and 31 KB
-over the wire.
+not selectable or editable as text.
 
-**The PNGs are lossless and uncompressed beyond PNG itself.** They are source
-quality on purpose, 1.1 to 2.1 MB each, rendered so the longest side is about
-2200 px. Compress them once the display size is settled. Palette quantisation to 256 colours takes them to roughly
-400 KB each at about 1 percent RMS error, which is not visible at any
-reasonable display size, so there is plenty of headroom.
-
-**`measured-vs-predicted.png` overlaps with the existing compare slider** in
+**`measured-vs-predicted.svg` overlaps with the existing compare slider** in
 `src/components/Compare.jsx`, which shows the same measured-versus-predicted
 malignant density comparison interactively using `../assets/measured.png` and
 `../assets/predicted.png`. Use one or the other, not both. Note the static
 figure is labelled 0.852 for that specific sample, whereas the site text quotes
 a mean Spearman rho of 0.806 for malignant cells across the test set. Those are
 different quantities, so do not let them sit next to each other unexplained.
+
+**`measured-vs-predicted.svg` is the one heavy file** at 572 KB over the wire,
+because its two density maps are the largest bitmaps in the set and they are
+noisy, which compresses badly. If it ends up on the page, load it lazily.
