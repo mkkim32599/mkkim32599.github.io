@@ -15,7 +15,7 @@ export default function Research() {
   return (
     <section
       id="research"
-      className="gutter grid items-start gap-12 bg-mist py-30 lg:grid-cols-[400px_1fr] lg:gap-20 lg:py-40"
+      className="gutter grid items-start gap-12 bg-mist py-30 lg:grid-cols-[minmax(0,400px)_minmax(--spacing(115),1fr)] lg:gap-12 xl:gap-20 lg:py-40"
     >
       <div className="flex flex-col gap-8 lg:sticky lg:top-32">
         <Kicker>Research</Kicker>
