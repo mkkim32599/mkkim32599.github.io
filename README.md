@@ -1,44 +1,59 @@
 # minkyung-site
 
-Personal academic site for Minkyung Kim. React with Vite, deployed to GitHub Pages.
+Personal academic site for Minkyung Kim. React, TypeScript, Tailwind CSS v4 and
+Vite, deployed to GitHub Pages.
 
 ## Where the content lives
 
-Almost everything you will want to change is in **`src/content.js`**. It holds the
-hero text, education, research summaries, publications, skills, coursework, and
-contact copy in one place, so you can edit wording without touching components.
+Almost all wording is in **`src/content.ts`**: nav, hero, featured manuscripts,
+education, research projects, publications, skills, coursework and contact
+copy. Edit it there without touching components.
 
 Facts in that file were copied from `grad-app/profile/master-cv-20261113.md` and
 `grad-app/profile/publications.md`. Those stay the source of truth. When a
-manuscript status or a number changes there, change it in `src/content.js` too.
+manuscript status or a number changes there, change it in `src/content.ts` too.
 
-## Adding your photo
+The nav items in `nav` should follow the order of the sections on the page
+(Research, Skills, Publications, Contact).
 
-1. Put the image in `src/assets/` (for example `src/assets/portrait.jpg`).
-2. At the top of `src/content.js`, add the import and point `photoSrc` at it:
+## Photo
 
-```js
-import portrait from "./assets/portrait.jpg";
+Two pre-cropped portraits are in `src/assets/` (`portrait-1.jpg`,
+`portrait-2.jpg`). `hero.photoSrc` in `src/content.ts` picks which one shows;
+set it to `null` for a placeholder.
 
-export const hero = {
-  // ...
-  photoSrc: portrait,
-};
-```
+## Figures
 
-The hero shows a dashed placeholder until `photoSrc` is set.
+Figures live in `src/assets/figures/` (SVG, with WebP versions in `webp/`).
+`src/assets/figures/README.md` describes each one.
+
+- Research cards and the project sheet: `src/projectFigures.ts`, keyed by
+  project title. Give each entry the image's intrinsic `width` and `height`,
+  so the page reserves the space before the lazy image loads and nav jumps
+  land on the right section.
+- Figures carousel: `src/components/Figures.tsx`.
+- "From prediction to survival" steps: `src/components/Pipeline.tsx`.
 
 ## Poster PDFs
 
 Posters live in `public/posters/` and are served as-is. To add another, drop the
-PDF there and add an entry to `presentations` in `src/content.js` with a
+PDF there and add an entry to `presentations` in `src/content.ts` with a
 `poster` path relative to the site root, such as `posters/My_Poster.pdf`.
 
-## Theme
+## Layout and theme
 
-The palette is defined as CSS custom properties at the top of `src/styles.css`.
-The site is dark green. Changing `--green-700` and `--green-600` reshades most
-of it.
+Design tokens (colors, shadows, animations) are in the `@theme` block at the top
+of `src/index.css`. `--color-brand` reshades most of the site.
+
+Navigation (`src/components/Nav.tsx`):
+
+- From `lg` (1024px) it is a vertical rail pinned to the right edge. The
+  `gutter` utility in `src/index.css` widens the right padding at that size so
+  content stays clear of it.
+- Between `md` and `lg` it is a capsule at the top that hides while scrolling
+  down.
+- Below `md` the section links sit behind a menu button that opens them as a
+  side panel (native `popover`).
 
 ## Running locally
 
@@ -47,28 +62,20 @@ npm install
 npm run dev
 ```
 
-Build and preview the production output:
+Type-check, build and preview the production output:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Deploying to GitHub Pages
+`npm run lint` runs oxlint.
 
-`vite.config.js` sets `base: "./"`, so the same build works whether the repo is
-published as a user page (`username.github.io`) or a project page
-(`username.github.io/repo`). You do not need to change it.
+## Branches and deploying
 
-1. Create an empty repository on GitHub.
-2. Push this directory to it:
+Work goes to `dev`; merging `dev` into `main` publishes the site.
+`.github/workflows/deploy.yml` builds and deploys to GitHub Pages on every push
+to `main`.
 
-```bash
-git remote add origin https://github.com/<username>/<repo>.git
-git push -u origin main
-```
-
-3. In the repository, open Settings, then Pages, and set **Source** to
-   **GitHub Actions**.
-
-`.github/workflows/deploy.yml` builds and deploys on every push to `main`.
+`vite.config.ts` sets `base: "./"`, so the same build works as a user page
+(`username.github.io`) or a project page (`username.github.io/repo`).
