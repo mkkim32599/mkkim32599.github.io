@@ -69,6 +69,8 @@ export default function Research() {
                   <img
                     src={figure.src}
                     alt={figure.alt}
+                    width={figure.width}
+                    height={figure.height}
                     loading="lazy"
                     className="h-auto w-full"
                   />

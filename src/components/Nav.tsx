@@ -1,12 +1,15 @@
+import { useRef } from "react";
 import { nav, site } from "../content";
 import { useScrollingDown } from "../hooks";
 
 // Floating glass capsule. From lg it becomes a vertical rail pinned to the
 // right edge and stays put. Below lg it sits at the top and slides away while
 // scrolling down, coming back on scroll up or focus. Below md the section
-// links drop out, as in the 390px frame of the design.
+// links drop out behind a menu button that opens them as a side panel.
 export default function Nav() {
   const hidden = useScrollingDown();
+  const menu = useRef<HTMLDivElement>(null);
+  const close = () => menu.current?.hidePopover();
 
   return (
     <header
@@ -39,7 +42,37 @@ export default function Nav() {
         >
           Email me
         </a>
+        <button
+          type="button"
+          popoverTarget="mobile-nav"
+          aria-label="Open menu"
+          className="grid size-11 place-items-center rounded-full text-ink md:hidden"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
       </nav>
+
+      <div
+        ref={menu}
+        id="mobile-nav"
+        popover="auto"
+        className="glass fixed inset-auto top-20 right-4 m-0 w-56 rounded-[28px] p-2.5 backdrop:bg-ink/20 md:hidden"
+      >
+        <nav aria-label="Sections" className="flex flex-col gap-1">
+          {nav.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={close}
+              className="rounded-full px-4.5 py-3 text-base font-medium text-muted transition-colors hover:text-ink"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
     </header>
   );
 }
