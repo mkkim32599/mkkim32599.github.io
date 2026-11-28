@@ -1,35 +1,29 @@
 import { useState } from "react";
 import { manuscripts, presentations } from "../content";
 import { useInView } from "../hooks";
-import { Heading, Kicker } from "./ui";
+import { Authors, Heading, Kicker } from "./ui";
 
 const BASE = import.meta.env.BASE_URL;
 
 type Filter = "all" | "manuscripts" | "presentations";
 
 const filters: { key: Filter; label: string; count: number }[] = [
-  { key: "all", label: "All", count: manuscripts.length + presentations.length },
-  { key: "manuscripts", label: "Manuscripts under review", count: manuscripts.length },
-  { key: "presentations", label: "Conference presentations", count: presentations.length },
+  {
+    key: "all",
+    label: "All",
+    count: manuscripts.length + presentations.length,
+  },
+  {
+    key: "manuscripts",
+    label: "Manuscripts under review",
+    count: manuscripts.length,
+  },
+  {
+    key: "presentations",
+    label: "Conference presentations",
+    count: presentations.length,
+  },
 ];
-
-// Bold this site's owner wherever the name appears in an author list.
-function Authors({ value }: { value: string }) {
-  return (
-    <p className="text-base/[25px] text-muted">
-      {value.split(/(Minkyung Kim|Kim M)/g).map((part, index) =>
-        part === "Kim M" || part === "Minkyung Kim" ? (
-          // eslint-disable-next-line react/no-array-index-key
-          <strong key={index} className="font-semibold text-ink">
-            {part}
-          </strong>
-        ) : (
-          part
-        ),
-      )}
-    </p>
-  );
-}
 
 function Summary({ paragraphs, id }: { paragraphs: string[]; id: string }) {
   const [open, setOpen] = useState(false);
@@ -60,7 +54,10 @@ function Summary({ paragraphs, id }: { paragraphs: string[]; id: string }) {
         </svg>
       </button>
       {open && (
-        <div id={id} className="mt-4 flex flex-col gap-4 rounded-3xl bg-mist p-6 text-base/7">
+        <div
+          id={id}
+          className="mt-4 flex flex-col gap-4 rounded-3xl bg-mist p-6 text-base/7"
+        >
           {paragraphs.map((paragraph) => (
             <p key={paragraph.slice(0, 40)}>{paragraph}</p>
           ))}
@@ -100,12 +97,22 @@ function Row({
         {tag}
       </p>
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">{children}</div>
-      {links && <div className="flex shrink-0 flex-wrap gap-2 md:self-center">{links}</div>}
+      {links && (
+        <div className="flex shrink-0 flex-wrap gap-2 md:self-center">
+          {links}
+        </div>
+      )}
     </article>
   );
 }
 
-function Group({ title, children }: { title: string; children: React.ReactNode }) {
+function Group({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   const [ref, seen] = useInView<HTMLDivElement>();
 
   return (
@@ -125,13 +132,17 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-const titleClass = "text-lg/[27px] font-semibold tracking-[-0.01em] md:text-[22px]/[31px]";
+const titleClass =
+  "text-lg/[27px] font-semibold tracking-[-0.01em] md:text-[22px]/[31px]";
 
 export default function Publications() {
   const [filter, setFilter] = useState<Filter>("all");
 
   return (
-    <section id="publications" className="gutter flex flex-col gap-12 bg-mist py-30 lg:py-40">
+    <section
+      id="publications"
+      className="gutter flex flex-col gap-12 bg-mist py-30 lg:py-40"
+    >
       <div className="flex flex-col gap-4">
         <Kicker>Publications</Kicker>
         <Heading>Manuscripts and presentations</Heading>
@@ -143,7 +154,11 @@ export default function Publications() {
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter publications">
+      <div
+        className="flex flex-wrap gap-2"
+        role="group"
+        aria-label="Filter publications"
+      >
         {filters.map((item) => (
           <button
             key={item.key}
@@ -151,7 +166,9 @@ export default function Publications() {
             aria-pressed={filter === item.key}
             onClick={() => setFilter(item.key)}
             className={`rounded-full px-4.5 py-2.5 text-[15px] font-semibold transition-colors ${
-              filter === item.key ? "bg-brand text-white" : "bg-white text-muted hover:text-ink"
+              filter === item.key
+                ? "bg-brand text-white"
+                : "bg-white text-muted hover:text-ink"
             }`}
           >
             {item.label}&nbsp; {item.count}
@@ -167,7 +184,9 @@ export default function Publications() {
               <h4 className={titleClass}>{item.title}</h4>
               <p className="text-base italic text-muted">{item.venue}</p>
               <p className="text-base font-medium">{item.status}</p>
-              {item.note && <p className="text-base/[25px] text-muted">{item.note}</p>}
+              {item.note && (
+                <p className="text-base/[25px] text-muted">{item.note}</p>
+              )}
               <Summary paragraphs={item.summary} id={`summary-${index}`} />
             </Row>
           ))}
@@ -183,9 +202,15 @@ export default function Publications() {
               links={
                 (item.poster || item.doi) && (
                   <>
-                    {item.poster && <Chip href={`${BASE}${item.poster}`}>Open poster PDF</Chip>}
+                    {item.poster && (
+                      <Chip href={`${BASE}${item.poster}`}>
+                        Open poster PDF
+                      </Chip>
+                    )}
                     {item.doi && (
-                      <Chip href={`https://doi.org/${item.doi}`}>Published abstract</Chip>
+                      <Chip href={`https://doi.org/${item.doi}`}>
+                        Published abstract
+                      </Chip>
                     )}
                   </>
                 )
@@ -196,7 +221,9 @@ export default function Publications() {
               <p className="text-base/[25px] text-muted">{item.venue}</p>
               <p className="text-base font-medium">{item.presenter}</p>
               {item.publishedAs && (
-                <p className="text-base/[25px] text-muted">{item.publishedAs}</p>
+                <p className="text-base/[25px] text-muted">
+                  {item.publishedAs}
+                </p>
               )}
             </Row>
           ))}

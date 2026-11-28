@@ -83,26 +83,28 @@ export default function Research() {
                   {project.title}
                 </h3>
                 <p className="text-[15px] font-medium text-muted">
-                  {project.period} · {project.role}
+                  {[project.period, project.role].filter(Boolean).join(" · ")}
                 </p>
                 <p className="text-lg/[1.65] text-muted md:text-[19px]/[31px]">
                   {project.subtitle}
                 </p>
               </div>
 
-              <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                {project.stats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="flex flex-col-reverse gap-1 rounded-2xl bg-mist px-4 py-3.5"
-                  >
-                    <dt className="text-sm/snug text-muted">{stat.label}</dt>
-                    <dd className="text-2xl font-semibold tracking-[-0.02em] text-brand">
-                      {stat.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              {project.stats.length > 0 && (
+                <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
+                  {project.stats.map((stat) => (
+                    <div
+                      key={stat.label}
+                      className="flex flex-col-reverse gap-1 rounded-2xl bg-mist px-4 py-3.5"
+                    >
+                      <dt className="text-sm/snug text-muted">{stat.label}</dt>
+                      <dd className="text-2xl font-semibold tracking-[-0.02em] text-brand">
+                        {stat.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
 
               <button
                 type="button"
