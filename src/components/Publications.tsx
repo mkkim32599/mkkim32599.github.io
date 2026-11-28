@@ -80,28 +80,41 @@ function Chip({ href, children }: { href: string; children: string }) {
   );
 }
 
+// Authors and links form a header line; the body below runs the full width
+// of the content column, never under the author-role tag.
 function Row({
   tag,
+  authors,
   children,
   links,
 }: {
   tag: string;
+  authors?: string | null;
   children: React.ReactNode;
   links?: React.ReactNode;
 }) {
+  const header = authors || links;
+
+  // Tag, authors and links share one line, centered vertically. Without a
+  // header line the tag sits level with the title instead.
   return (
-    <article className="flex flex-col gap-3 border-t border-divider py-8 first:border-t-0 md:flex-row md:items-start md:gap-8">
+    <article className="grid gap-3 border-t border-divider py-8 first:border-t-0 md:grid-cols-[7.5rem_1fr] md:gap-x-8 md:gap-y-4">
       <p
-        className={`shrink-0 text-[15px] font-semibold md:w-30 md:pt-0.5 ${tag === "First author" ? "text-brand" : "text-muted"}`}
+        className={`text-[15px] font-semibold ${header ? "md:self-center" : "md:pt-1.5"} ${tag === "First author" ? "text-brand" : "text-muted"}`}
       >
         {tag}
       </p>
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">{children}</div>
-      {links && (
-        <div className="flex shrink-0 flex-wrap gap-2 md:self-center">
-          {links}
+      {header && (
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6">
+          {authors ? <Authors value={authors} /> : <span />}
+          {links && (
+            <div className="flex shrink-0 flex-wrap gap-2">{links}</div>
+          )}
         </div>
       )}
+      <div className="flex min-w-0 flex-col gap-1.5 md:col-start-2">
+        {children}
+      </div>
     </article>
   );
 }
@@ -179,8 +192,7 @@ export default function Publications() {
       {filter !== "presentations" && (
         <Group title="Manuscripts under review">
           {manuscripts.map((item, index) => (
-            <Row key={item.title} tag={item.tag}>
-              <Authors value={item.authors} />
+            <Row key={item.title} tag={item.tag} authors={item.authors}>
               <h4 className={titleClass}>{item.title}</h4>
               <p className="text-base italic text-muted">{item.venue}</p>
               <p className="text-base font-medium">{item.status}</p>
@@ -199,6 +211,7 @@ export default function Publications() {
             <Row
               key={item.title + item.venue}
               tag={item.tag}
+              authors={item.authors}
               links={
                 (item.poster || item.doi) && (
                   <>
@@ -216,7 +229,6 @@ export default function Publications() {
                 )
               }
             >
-              {item.authors && <Authors value={item.authors} />}
               <h4 className={titleClass}>{item.title}</h4>
               <p className="text-base/[25px] text-muted">{item.venue}</p>
               <p className="text-base font-medium">{item.presenter}</p>

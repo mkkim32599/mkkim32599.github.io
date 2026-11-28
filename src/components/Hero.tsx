@@ -77,7 +77,7 @@ export default function Hero() {
               <h2 className="text-xl/[29px] font-semibold tracking-[-0.015em] md:text-[22px]/[31px]">
                 {paper.title}
               </h2>
-              <div className="mt-auto flex flex-col gap-1">
+              <div className="flex flex-col gap-1">
                 <Authors
                   value={paper.authors}
                   className="text-[15px]/6 text-muted"

@@ -28,7 +28,7 @@ export default function Nav() {
           <a
             key={item.href}
             href={item.href}
-            className="hidden whitespace-nowrap px-4 py-2.5 text-[15px] font-medium text-muted transition-colors hover:text-ink md:block"
+            className="hidden whitespace-nowrap px-4 py-2.5 text-[15px] font-medium text-muted transition-colors hover:text-ink md:block lg:text-center"
           >
             {item.label}
           </a>

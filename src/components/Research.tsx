@@ -95,7 +95,7 @@ export default function Research() {
                   {project.stats.map((stat) => (
                     <div
                       key={stat.label}
-                      className="flex flex-col-reverse gap-1 rounded-2xl bg-mist px-4 py-3.5"
+                      className="flex flex-col-reverse justify-end gap-1 rounded-2xl bg-mist px-4 py-3.5"
                     >
                       <dt className="text-sm/snug text-muted">{stat.label}</dt>
                       <dd className="text-2xl font-semibold tracking-[-0.02em] text-brand">

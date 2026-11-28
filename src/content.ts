@@ -20,13 +20,13 @@ export const site = {
 
 export const nav = [
   { label: "Research", href: "#research" },
-  { label: "Publications", href: "#publications" },
   { label: "Skills", href: "#skills" },
+  { label: "Publications", href: "#publications" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const hero = {
-  kicker: "Spatial pathology / Computational oncology",
+  kicker: "Bioinformatics / Computational Biology",
   // The headline is the name because the intro below already states the
   // research question. An earlier tagline, "Reading the spatial organization
   // of tumors from routine histology", said the same thing twice.

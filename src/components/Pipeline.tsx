@@ -69,7 +69,7 @@ export default function Pipeline() {
         <Heading>From prediction to survival</Heading>
       </div>
 
-      <ol className="mx-auto flex w-full max-w-240 flex-col">
+      <ol className="flex w-full flex-col">
         {nodes.map((node, index) => [
           index > 0 && <Edge key={`edge-${index}`} />,
           <li

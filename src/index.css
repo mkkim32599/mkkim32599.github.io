@@ -85,6 +85,13 @@ html {
   scroll-padding-top: 100px;
 }
 
+/* From lg the nav is a side rail, so nothing covers the top of a section. */
+@media (width >= 64rem) {
+  html {
+    scroll-padding-top: 0;
+  }
+}
+
 /* The project sheet keeps the page and its scroll position behind it. */
 html:has(dialog[open]) {
   overflow: hidden;
