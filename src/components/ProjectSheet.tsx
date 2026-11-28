@@ -59,7 +59,7 @@ export default function ProjectSheet({
           >
             <div className="flex flex-col gap-3">
               <p className="text-base font-semibold text-brand">
-                {project.period} · {project.role}
+                {[project.period, project.role].filter(Boolean).join(" · ")}
               </p>
               <h2
                 id="sheet-title"
@@ -74,23 +74,29 @@ export default function ProjectSheet({
 
             {figure && (
               <div className="rounded-3xl bg-[#eef4f0] p-5 md:p-8">
-                <img src={figure.src} alt={figure.alt} className="h-auto w-full" />
+                <img
+                  src={figure.src}
+                  alt={figure.alt}
+                  className="h-auto w-full"
+                />
               </div>
             )}
 
-            <dl className="grid grid-cols-2 gap-4 md:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
-              {project.stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="flex flex-col-reverse gap-1 rounded-3xl bg-mist px-5 py-5 md:px-7 md:py-6"
-                >
-                  <dt className="text-base/6 text-muted">{stat.label}</dt>
-                  <dd className="text-3xl font-semibold tracking-[-0.03em] text-brand md:text-[44px]/[48px]">
-                    {stat.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            {project.stats.length > 0 && (
+              <dl className="grid grid-cols-2 gap-4 md:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
+                {project.stats.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="flex flex-col-reverse gap-1 rounded-3xl bg-mist px-5 py-5 md:px-7 md:py-6"
+                  >
+                    <dt className="text-base/6 text-muted">{stat.label}</dt>
+                    <dd className="text-3xl font-semibold tracking-[-0.03em] text-brand md:text-[44px]/[48px]">
+                      {stat.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
 
             <div className="flex flex-col gap-5 text-[17px]/7">
               {project.summary.map((paragraph) => (

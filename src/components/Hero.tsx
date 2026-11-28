@@ -3,9 +3,9 @@ import glow2 from "../assets/glow/hero-2.svg";
 import glow3 from "../assets/glow/hero-3.svg";
 import glow4 from "../assets/glow/hero-4.svg";
 import statusDot from "../assets/glow/status-dot.svg";
-import { hero, projects, site } from "../content";
+import { featuredManuscripts, hero, site } from "../content";
 import { useParallax } from "../hooks";
-import { Glow } from "./ui";
+import { Authors, Glow } from "./ui";
 
 // Centres measured on the 1440px design frame.
 const glows = [
@@ -60,20 +60,35 @@ export default function Hero() {
           </a>
         </div>
 
-        <dl className="grid w-full gap-5 pt-14 text-left sm:grid-cols-3">
-          {projects[0].stats.slice(0, 3).map((stat, index) => (
-            <div
-              key={stat.label}
-              className="glass flex animate-rise flex-col-reverse gap-2 rounded-[32px] p-8 motion-reduce:animate-none"
+        <ul className="grid w-full gap-5 pt-14 text-left md:grid-cols-2">
+          {featuredManuscripts.map((paper, index) => (
+            <li
+              key={paper.title}
+              className="glass flex animate-rise flex-col gap-4 rounded-[32px] p-7 motion-reduce:animate-none md:p-8"
               style={{ animationDelay: `${300 + index * 150}ms` }}
             >
-              <dt className="text-[17px]/[26px] text-muted">{stat.label}</dt>
-              <dd className="text-5xl/none font-semibold tracking-[-0.03em] text-brand lg:text-[56px]/[60px]">
-                {stat.value}
-              </dd>
-            </div>
+              <p className="flex items-start gap-2 text-sm/5 font-semibold text-brand">
+                <span
+                  aria-hidden="true"
+                  className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand"
+                />
+                {paper.status}
+              </p>
+              <h2 className="text-xl/[29px] font-semibold tracking-[-0.015em] md:text-[22px]/[31px]">
+                {paper.title}
+              </h2>
+              <div className="mt-auto flex flex-col gap-1">
+                <Authors
+                  value={paper.authors}
+                  className="text-[15px]/6 text-muted"
+                />
+                {paper.note && (
+                  <p className="text-sm text-faint">{paper.note}</p>
+                )}
+              </div>
+            </li>
           ))}
-        </dl>
+        </ul>
 
         <p className="text-[15px] font-medium text-muted" aria-hidden="true">
           Scroll &nbsp;↓

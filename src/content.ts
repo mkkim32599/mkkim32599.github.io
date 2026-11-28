@@ -42,6 +42,29 @@ export const hero = {
   photoAlt: "Minkyung Kim in Ewha Womans University graduation regalia",
 };
 
+// The two manuscripts shown in the hero, in place of the stat cards. Worded
+// exactly as Minkyung supplied them; the Publications section keeps its own
+// entries for the same papers.
+export const featuredManuscripts = [
+  {
+    title:
+      "HNE2Space: Virtual spatial mapping of the tumor microenvironment from H&E histology to decipher determinants of cancer prognosis and therapy response.",
+    status:
+      "Submitted to npj Precision Oncology, August 2026; major revision invited, in progress.",
+    authors: "Kim M, Kang MJ, Park JH, Lee S.",
+    note: null,
+  },
+  {
+    title:
+      "Spatial transcriptomics–supervised deep learning enables single-cell mapping of tumor immune architecture from routine histology.",
+    status:
+      "Submitted to Nature Communications, June 2026; major revision invited, in progress.",
+    authors:
+      "Kang MJ†, Park JH†, Kim M, Park HI, Yoo SY, Hyeon J, Jung S, Yu J, Moon J, Han H, Park WY, Lee S.",
+    note: "† Equal contribution.",
+  },
+];
+
 export const education = [
   {
     degree: "M.S. in Bio-Information Science",
@@ -107,6 +130,22 @@ export const projects = [
       { value: "9", label: "organs" },
       { value: "0.813", label: "Spearman rho, intratumoral TILs" },
     ],
+    link: null,
+  },
+  {
+    // Copied from the Nature Communications manuscript and the HNE2Cell
+    // poster entries below; figures/README.md ties figure1.webp (HNE2Cell)
+    // to that manuscript. No period: the CV gives none for this project.
+    title: "HNE2Cell",
+    period: null,
+    role: "Co-author",
+    subtitle:
+      "A vision transformer model for cell type prediction from histology images using pathology foundation models and spatial single-cell transcriptomics",
+    summary: [
+      "This paper maps tumor immune architecture at single-cell resolution from routine histology, supervising deep learning models with spatial transcriptomics.",
+      "Supervision of that kind only works if the two modalities line up. A Xenium section and an H&E section of the same tissue have to be aligned closely enough that a single cell measured in one can be matched to the right place in the other. I built the registration pipeline that makes that correspondence possible, combining slide-level VALIS alignment, patch-level affine refinement, and SSIM-based quality control to reject patch pairs that fail to register.",
+    ],
+    stats: [],
     link: null,
   },
 ];
@@ -274,6 +313,22 @@ export const coursework = [
   "Regression Analysis",
   "Linear and Matrix Algebra",
 ];
+
+export const interests = {
+  heading: "What I want to do",
+  items: [
+    "Genomics foundation model",
+    "Proteomics foundation model",
+    "Batch correction method",
+    "Multi-omics foundation model",
+    "Neuro disease",
+    "Digestive disease",
+    "Cancer",
+    "Therapy response",
+    "Quantifying uncertainty",
+    "Wet-lab experimentation",
+  ],
+};
 
 export const contact = {
   kicker: "Contact",

@@ -27,7 +27,7 @@ export default function About() {
   const photo = useParallax<HTMLDivElement>(-0.1);
 
   return (
-    <section className="gutter grid items-center gap-12 pb-30 lg:grid-cols-[440px_1fr] lg:gap-20 lg:pb-45">
+    <section className="gutter grid items-center gap-12 overflow-clip py-30 lg:grid-cols-[440px_1fr] lg:gap-20 lg:py-40">
       <div
         ref={photo}
         className="relative mx-auto aspect-[44/54] w-full max-w-110 overflow-hidden rounded-[40px] bg-linear-to-b from-[#cfe6d6] to-[#1e7a47]"

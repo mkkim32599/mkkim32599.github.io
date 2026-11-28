@@ -45,3 +45,27 @@ export function Heading({
     </h2>
   );
 }
+
+// Bold this site's owner wherever the name appears in an author list.
+export function Authors({
+  value,
+  className = "text-base/[25px] text-muted",
+}: {
+  value: string;
+  className?: string;
+}) {
+  return (
+    <p className={className}>
+      {value.split(/(Minkyung Kim|Kim M)/g).map((part, index) =>
+        part === "Kim M" || part === "Minkyung Kim" ? (
+          // eslint-disable-next-line react/no-array-index-key
+          <strong key={index} className="font-semibold text-ink">
+            {part}
+          </strong>
+        ) : (
+          part
+        ),
+      )}
+    </p>
+  );
+}
